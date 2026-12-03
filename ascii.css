@@ -1,0 +1,31 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: radial-gradient(ellipse at 50% 40%, #2a0a22, #05020a 70%); overflow: hidden; color: #e8e8f0; font-family: "Courier New", Consolas, monospace; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: max(10px, env(safe-area-inset-top)) 12px 10px; pointer-events: none;
+}
+.bar > *, .tools > * { pointer-events: auto; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  font: 12px/1 "Courier New", monospace; letter-spacing: 1px; color: #e8e8f0; text-decoration: none;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .25s, box-shadow .25s;
+}
+.pill:hover, .pill[aria-pressed="true"] { border-color: #9fe8ff; box-shadow: 0 0 14px rgba(159, 232, 255, .45); }
+.pill[aria-pressed="false"] { border-color: rgba(255, 255, 255, .2); box-shadow: none; opacity: .6; }
+input[type=color] { width: 26px; height: 20px; border: 0; background: none; cursor: pointer; }
+input[type=range] { width: 84px; accent-color: #9fe8ff; }
+
+.hint, .brand { position: fixed; left: 0; right: 0; text-align: center; z-index: 5; pointer-events: none; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; }
+.hint { bottom: calc(34px + env(safe-area-inset-bottom)); color: #777; opacity: 0; animation: show 1s 7s forwards, hide 1s 15s forwards; }
+.brand { bottom: calc(12px + env(safe-area-inset-bottom)); color: #555; }
+@keyframes show { to { opacity: 1; } }
+@keyframes hide { to { opacity: 0; } }
+
+@media (max-width: 640px) {
+  .pill { padding: 7px 10px; font-size: 11px; }
+  input[type=range] { width: 60px; }
+}

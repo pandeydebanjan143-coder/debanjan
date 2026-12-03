@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DEBANJAN'S CINEMATIC WORLD</title>
+  <meta name="description" content="DEBANJAN'S CINEMATIC WORLD - a romantic cinematic experience.">
+  <meta name="theme-color" content="#030308">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts are optional: if offline, elegant serif fallbacks are used -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-lock">
+
+  <!-- Fixed backgrounds -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <canvas id="garden-canvas" aria-hidden="true"></canvas>
+  <div class="cur-glow" aria-hidden="true"></div>
+  <div class="cur-ring" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="bar">
+    <a class="brand" href="#intro" id="brand">DEBANJAN'S CREATION</a>
+    <div class="tools">
+      <a class="tool" href="ascii-portrait.html" title="Living crystal ASCII portrait"><span class="lbl">Crystal</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l6 8-6 12-6-12z"/></svg></a>
+      <button class="tool" id="musicBtn" aria-pressed="false" aria-label="Play or pause music" title="Music">
+        <span class="eq"><i></i><i></i><i></i></span><span class="lbl">Music</span>
+      </button>
+      <button class="tool" id="photoBtn" aria-pressed="false" aria-label="Show original photo" title="Show / hide your original photo">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg><span class="lbl">Photo</span>
+      </button>
+      <button class="tool" id="cinemaReplay" aria-label="Replay cinematic intro" title="Replay the cinematic intro">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="lbl">Replay</span>
+      </button>
+      <button class="tool" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side navigation -->
+  <nav class="dots" aria-label="Sections">
+    <a href="#intro" data-t="Opening"><i></i></a>
+    <a href="#garden" data-t="Rose Garden"><i></i></a>
+    <a href="#moments" data-t="Moments"><i></i></a>
+    <a href="#portrait" data-t="Word Portrait"><i></i></a>
+    <a href="#surprise" data-t="Surprise"><i></i></a>
+  </nav>
+
+  <button class="skip" id="skipBtn">Skip intro</button>
+
+  <main>
+    <!-- 1. CINEMATIC INTRO -->
+    <section id="intro" class="play">
+      <div class="center">
+        <div class="rays"></div>
+        <div class="portal"></div>
+        <div class="rings" aria-hidden="true">
+          <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+          <i class="wave w1"></i><i class="wave w2"></i><i class="wave w3"></i>
+        </div>
+        <div class="aura"></div>
+        <div class="float">
+          <div class="tilt" id="tilt">
+            <div class="frame">
+              <div class="glass">
+                <!-- Crystal ASCII portrait of your photo. The untouched original is images/photo.jpg (shown with the "Photo" button, object-fit: contain) -->
+                <canvas id="asciiMain" aria-label="Portrait of Debanjan made of crystals and the words I love you" role="img"></canvas>
+                <img id="mainPhoto" src="images/photo.jpg" alt="Debanjan" decoding="async">
+                <span class="s  heen"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-text">
+        <h1 class="split title" id="siteTitle">DEBANJAN'S CINEMATIC WORLD</h1>
+        <p class="tag">Made of crystals, roses and I love you</p>
+      </div>
+      <a class="cue" href="#garden" aria-label="Scroll down"><span>Enter the garden</span><i></i></a>
+    </section>
+
+    <!-- 2. ROSE GARDEN -->
+    <section id="garden" class="chapter">
+      <p class="kicker" data-reveal>Chapter I</p>
+      <h2 class="split script">Welcome To My World</h2>
+      <p class="lead" data-reveal>Where every rose, every light and every petal has a story to tell.</p>
+    </section>
+
+    <!-- 3. MOMENTS -->
+    <section id="moments" class="chapter">
+      <p class="kicker" data-reveal>Chapter II</p>
+      <h2 class="split serif">Some Moments Are Too Beautiful To Forget</h2>
+      <p class="lead" data-reveal>Scroll on - a little piece of art made of words is waiting.</p>
+    </section>
+
+    <!-- Existing feature kept: the "I Love You" word portrait -->
+    <section id="portrait" class="chapter portrait">
+      <p class="kicker" data-reveal>The Word Portrait</p>
+      <canvas id="art" role="img" aria-label="Portrait made from the words I love you"></canvas>
+      <h2 id="title" class="ptitle"></h2>
+      <div class="controls">
+        <label>Detail <input type="range" id="detail" min="60" max="260" step="2"></label>
+        <label>Colour <input type="color" id="color"></label>
+        <label class="btn">Change photo <input type="file" id="file" accept="image/*" hidden></label>
+        <button class="btn" id="replay">Replay</button>
+        <button class="btn" id="save">Download PNG</button>
+      </div>
+    </section>
+
+    <!-- 4. SURPRISE -->
+    <section id="surprise" class="chapter">
+      <canvas id="burst" aria-hidden="true"></canvas>
+      <p class="kicker" data-reveal>Chapter III</p>
+      <h2 class="split script big">Created With Love</h2>
+      <button class="magic" id="surpriseBtn" data-reveal>
+        <span>Open Your Surprise</span><b>&#10084;</b>
+      </button>
+      <div class="secret" id="secret" aria-live="polite">
+        <h3 class="split script huge" id="secretTitle">I Love You</h3>
+        <p id="secretMsg"></p>
+      </div>
+      <p id="footer" class="footer"></p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="photo.js"></script>
+  <script src="script.js"></script>
+  <script src="crystal-portrait.js"></script>
+  <script src="cinematic.js"></script>
+</body>
+</html>

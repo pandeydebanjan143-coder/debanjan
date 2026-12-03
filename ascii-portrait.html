@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Living Crystal Portrait</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="ascii.css">
+</head>
+<body>
+  <canvas id="c" aria-label="Portrait made of living crystal ASCII characters" role="img"></canvas>
+
+  <div class="bar">
+    <a class="pill" href="index.html">&larr; Main site</a>
+    <div class="tools">
+      <label class="pill range">Detail <input type="range" id="detail" min="4" max="12" step="0.5"></label>
+      <label class="pill">Colour <input type="color" id="color" value="#ff86b1"></label>
+      <button class="pill" id="zoom" aria-pressed="true">Zoom</button>
+      <button class="pill" id="replay">Replay</button>
+      <button class="pill" id="fs">Full</button>
+    </div>
+  </div>
+  <p class="hint">move your cursor over the portrait</p>
+  <p class="brand">DEBANJAN'S CREATION</p>
+
+  <script src="config.js"></script>
+  <script src="photo.js"></script>
+  <script src="crystal-portrait.js"></script>
+  <script src="ascii.js"></script>
+</body>
+</html>
